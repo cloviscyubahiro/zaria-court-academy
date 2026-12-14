@@ -1,0 +1,501 @@
+/* Zaria Court Academy registration
+   Colours and type follow the Zaria Court Brand Guidelines (v1.0, July 2023).
+   Radius rule from the Zaria Court Directory: controls 10px, containers 16px, tags pill.
+
+   1. Fonts
+   2. Tokens
+   3. Base
+   4. Top bar and language switch
+   5. Hero
+   6. Cards and fields
+   7. Academy choice
+   8. Options (radios and checkboxes)
+   9. Errors
+   10. Send button
+   11. Done view
+   12. Footer and helpers
+   13. Wider screens */
+
+/* 1. Fonts ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Brandon Grotesque";
+  src: url("../fonts/BrandonGrotesque-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/HankenGrotesk-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/HankenGrotesk-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Tokens ----------------------------------------------------------------- */
+:root {
+  /* Brand primaries */
+  --navy: #0A3254;
+  --red: #C10230;
+  --green: #007853;
+  --yellow: #EBA900;
+  /* Brand secondary */
+  --stone: #D6D1CA;
+
+  /* Working colours (tints of the brand colours) */
+  --ink: var(--navy);
+  --muted: #3D5A73;
+  --line: #6B7F92;          /* 4:1 on white, enough for form borders */
+  --line-soft: #DDD8D1;
+  --page: #F5F3F0;
+  --card: #FFFFFF;
+  --navy-tint: #EAF0F5;
+  --red-tint: #FCEEF1;
+  --green-tint: #E6F2EE;
+  --green-deep: #00573C;
+
+  --font-display: "Brandon Grotesque", "Arial Black", Arial, sans-serif;
+  --font-body: "Akkurat LL", "Akkurat", "Hanken Grotesk", Arial, sans-serif;
+
+  --r-control: 10px;
+  --r-card: 16px;
+  --r-pill: 999px;
+}
+
+/* 3. Base ------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--font-body);
+}
+img, svg { display: block; }
+a { color: var(--navy); text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -200px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 600;
+}
+.skip:focus { top: 8px; }
+
+.preview {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 4. Top bar and language switch -------------------------------------------- */
+.topbar { background: var(--navy); color: #FFFFFF; }
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+.topbar__logo { width: clamp(120px, 40vw, 164px); height: auto; }
+
+.lang {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--r-pill);
+}
+.lang__btn {
+  appearance: none;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: #FFFFFF;
+  font: 600 14px/1 var(--font-body);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.lang__btn:hover { background: rgba(255, 255, 255, 0.12); }
+.lang__btn[aria-pressed="true"] { background: var(--yellow); color: var(--navy); }
+
+/* 5. Hero ------------------------------------------------------------------- */
+.hero { padding-top: 32px; padding-bottom: 4px; }
+.hero__line {
+  margin: 0 0 10px;
+  color: var(--green);
+  font: 600 14px/1.2 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hero__title {
+  margin: 0;
+  color: var(--navy);
+  font: 900 clamp(38px, 11vw, 64px)/1.04 var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.hero__lead { margin: 14px 0 0; max-width: 34em; color: var(--muted); font-size: 18px; }
+
+/* 6. Cards and fields ------------------------------------------------------- */
+.form { display: grid; gap: 16px; padding-top: 24px; padding-bottom: 40px; }
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-card);
+  background: var(--card);
+}
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+}
+legend.card__head { float: left; width: 100%; }
+legend.card__head + * { clear: both; }
+.card__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #FFFFFF;
+  font: 900 17px/1 var(--font-display);
+}
+.card__title {
+  margin: 0;
+  color: var(--navy);
+  font: 900 24px/1.04 var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.card__hint { margin-top: -10px; margin-bottom: 18px; }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.field { margin: 0 0 22px; }
+.field:last-child { margin-bottom: 0; }
+.field--tight { margin-bottom: 10px; }
+.name-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 22px 14px;
+  margin: 0 0 22px;
+}
+.name-pair > .field { margin: 0; }
+
+.label {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+legend.label { float: left; width: 100%; }
+legend.label + * { clear: both; }
+
+
+.hint { margin: 0 0 8px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.hint--after { margin: 10px 0 0; }
+
+.input,
+.select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  background-color: #FFFFFF;
+  color: var(--ink);
+  font: 400 17px/1.4 var(--font-body);
+}
+.input::placeholder { color: var(--line); opacity: 1; }
+.textarea { min-height: 96px; resize: vertical; }
+.select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230A3254' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+}
+.input:focus,
+.select:focus {
+  border-color: var(--navy);
+  outline: 3px solid var(--yellow);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+}
+
+.dob { display: grid; grid-template-columns: 0.9fr 1.6fr 1.15fr; gap: 10px; }
+.dob .select { padding-left: 12px; padding-right: 30px; background-position: right 8px center; }
+.age { min-height: 1.5em; margin: 8px 0 0; color: var(--green); font-weight: 600; }
+.age:empty { margin: 0; min-height: 0; }
+
+/* 7. Academy choice --------------------------------------------------------- */
+.sports { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sport {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 26px 10px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-card);
+  background: #FFFFFF;
+  text-align: center;
+  cursor: pointer;
+}
+.sport__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.sport__icon { width: 56px; height: 56px; color: var(--navy); }
+.sport__name { color: var(--navy); font: 900 19px/1.04 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
+.sport__tick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #FFFFFF;
+}
+.sport__tick svg { width: 16px; height: 16px; opacity: 0; }
+.sport:hover { border-color: var(--navy); }
+.sport.is-on { border-color: var(--navy); background: var(--navy-tint); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.sport.is-on .sport__tick { border-color: var(--navy); background: var(--navy); }
+.sport.is-on .sport__tick svg { opacity: 1; }
+.sport:focus-within { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* 8. Options (radios and checkboxes) ---------------------------------------- */
+.options { display: grid; gap: 8px; }
+.options--row { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  background: #FFFFFF;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.option span { min-width: 0; overflow-wrap: anywhere; }
+.option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--navy);
+}
+.option:hover { border-color: var(--navy); }
+.option.is-on { border-color: var(--navy); background: var(--navy-tint); box-shadow: inset 0 0 0 1px var(--navy); }
+.option:focus-within { outline: 3px solid var(--yellow); outline-offset: 0; }
+.option--check { font-size: 16px; }
+
+.privacy { margin-top: 10px; }
+.privacy summary {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.privacy p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+/* 9. Errors ----------------------------------------------------------------- */
+.summary {
+  padding: 18px 20px;
+  border: 3px solid var(--red);
+  border-radius: var(--r-card);
+  background: #FFFFFF;
+}
+.summary:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.summary__title {
+  margin: 0 0 8px;
+  color: var(--red);
+  font: 900 22px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.summary__list { margin: 0; padding-left: 20px; }
+.summary__list li + li { margin-top: 4px; }
+.summary__list a { color: var(--red); font-weight: 600; }
+
+.field--error { padding-left: 14px; border-left: 4px solid var(--red); }
+.field__error { margin: 0 0 8px; color: var(--red); font-size: 15px; font-weight: 600; }
+.field--error .input,
+.field--error .select,
+.field--error .option,
+.field--error .sport { border-color: var(--red); }
+
+.again {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--green);
+  border-radius: var(--r-control);
+  background: var(--green-tint);
+  color: var(--green-deep);
+  font-weight: 600;
+}
+.again:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* 10. Send button ------------------------------------------------------------ */
+.send { display: grid; gap: 12px; }
+.send__error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--red-tint);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--r-control);
+  font: 900 18px/1.1 var(--font-display);
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn--primary { background: var(--navy); color: #FFFFFF; }
+.btn--primary:hover { background: #072640; color: #FFFFFF; }
+.btn--ghost { border: 1.5px solid var(--navy); background: #FFFFFF; color: var(--navy); }
+.btn--ghost:hover { background: var(--navy-tint); color: var(--navy); }
+.btn[aria-disabled="true"] { cursor: progress; opacity: 0.8; }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 11. Done view -------------------------------------------------------------- */
+.done { padding-top: 32px; padding-bottom: 40px; }
+.done__card { padding: 28px 22px; }
+.done__icon { width: 56px; height: 56px; }
+.done__title {
+  margin: 18px 0 10px;
+  color: var(--navy);
+  font: 900 clamp(30px, 8.5vw, 46px)/1.04 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.done__title:focus { outline: none; }
+.done__lead { margin: 0 0 16px; font-size: 19px; }
+.done__ref {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: var(--navy-tint);
+}
+.done__ref strong { letter-spacing: 0.04em; }
+.done__sub {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font: 900 20px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.done__next { margin: 0; color: var(--muted); }
+.done__actions { display: grid; gap: 10px; margin-top: 26px; }
+
+/* 12. Footer and helpers ------------------------------------------------------ */
+.foot { padding: 24px 0 32px; background: var(--navy); color: #FFFFFF; font-size: 15px; }
+.foot p { margin: 0 0 6px; }
+.foot a { color: #FFFFFF; }
+.foot a:hover { color: var(--yellow); }
+
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+@media (max-width: 359px) {
+  .lang__btn { min-width: 40px; padding: 0 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
+
+/* 13. Wider screens ------------------------------------------------------------ */
+@media (min-width: 720px) {
+  .topbar__logo { width: 196px; }
+  .hero { padding-top: 48px; }
+  .card { padding: 28px; }
+  .sport__icon { width: 64px; height: 64px; }
+  .sport__name { font-size: 22px; }
+  .done__card { padding: 36px; }
+  .done__actions { grid-template-columns: 1fr 1fr; }
+}

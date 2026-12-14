@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register for the Zaria Court Academy</title>
+  <meta name="claude:search" content="A mobile registration form for the Zaria Court Academy, where parents sign a child up for basketball or football. Parents pick the academy, enter the child's and their own details, an emergency contact and consents, in English, Kinyarwanda or French. Navy and white club styling with bold uppercase headings, like a sports club sign-up sheet.">
+  <meta name="description" content="Register your child for basketball or football at the Zaria Court Academy in Kigali.">
+  <meta name="theme-color" content="#0A3254">
+  <link rel="icon" href="img/zaria-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/BrandonGrotesque-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/HankenGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/lib/rules.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#reg" data-i18n="skip">Skip to the form</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <img class="topbar__logo" src="img/zaria-court-logo-rev.svg" width="677" height="100" alt="Zaria Court">
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" class="lang__btn" data-lang="en" lang="en" aria-pressed="true">EN<span class="vh"> English</span></button>
+        <button type="button" class="lang__btn" data-lang="rw" lang="rw" aria-pressed="false">RW<span class="vh"> Kinyarwanda</span></button>
+        <button type="button" class="lang__btn" data-lang="fr" lang="fr" aria-pressed="false">FR<span class="vh"> Français</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="preview" id="preview-note" hidden data-i18n="previewNotice">Preview only. Registrations are not saved until the Google Sheet is connected.</p>
+
+    <div id="form-view">
+      <section class="hero wrap" aria-labelledby="page-title">
+        <p class="hero__line" data-i18n="brandLine">Play here.</p>
+        <h1 class="hero__title" id="page-title" data-i18n="title">Zaria Court Academy</h1>
+        <p class="hero__lead" data-i18n="lead">Register your child for basketball or football at Zaria Court. Fill in one form for each child. It takes a few minutes.</p>
+      </section>
+
+      <form class="wrap form" id="reg" novalidate>
+        <div class="summary" id="summary" tabindex="-1" hidden>
+          <h2 class="summary__title" data-i18n="summaryTitle">Please check these answers</h2>
+          <ul class="summary__list" id="summary-list"></ul>
+        </div>
+
+        <p class="again" id="again-note" tabindex="-1" hidden data-i18n="againNote">We’ve kept your details and your emergency contact. Add your next child below.</p>
+
+        <!-- 1. Academy -->
+        <section class="card" aria-labelledby="s1-title">
+          <fieldset class="field" id="f-academy" aria-describedby="academy-hint">
+            <legend class="card__head">
+              <span class="card__num" aria-hidden="true">1</span>
+              <span class="card__title" id="s1-title" role="heading" aria-level="2" data-i18n="s1Title">Choose the academy</span>
+            </legend>
+            <p class="hint" id="academy-hint" data-i18n="s1Hint">Choose one or both.</p>
+            <div class="sports">
+              <label class="sport" for="academy-basketball">
+                <input class="sport__input" type="checkbox" id="academy-basketball" name="academy" value="Basketball">
+                <svg class="sport__icon" aria-hidden="true" focusable="false"><use href="#i-basketball"></use></svg>
+                <span class="sport__name" data-i18n="academyBasketball">Basketball</span>
+                <span class="sport__tick" aria-hidden="true"><svg focusable="false"><use href="#i-check"></use></svg></span>
+              </label>
+              <label class="sport" for="academy-football">
+                <input class="sport__input" type="checkbox" id="academy-football" name="academy" value="Football">
+                <svg class="sport__icon" aria-hidden="true" focusable="false"><use href="#i-football"></use></svg>
+                <span class="sport__name" data-i18n="academyFootball">Football</span>
+                <span class="sport__tick" aria-hidden="true"><svg focusable="false"><use href="#i-check"></use></svg></span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- 2. Child -->
+        <section class="card" aria-labelledby="s2-title">
+          <div class="card__head">
+            <span class="card__num" aria-hidden="true">2</span>
+            <h2 class="card__title" id="s2-title" data-i18n="s2Title">About your child</h2>
+          </div>
+
+          <div class="name-pair">
+            <div class="field" id="f-child-last">
+              <label class="label" for="child-last" data-i18n="lastName">Last name</label>
+              <input class="input" id="child-last" name="child_last_name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60">
+            </div>
+            <div class="field" id="f-child-first">
+              <label class="label" for="child-first" data-i18n="firstName">First name</label>
+              <input class="input" id="child-first" name="child_first_name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60">
+            </div>
+          </div>
+
+          <fieldset class="field" id="f-dob">
+            <legend class="label" data-i18n="dob">Date of birth</legend>
+            <div class="dob">
+              <div class="dob__part">
+                <label class="vh" for="dob-day" data-i18n="dobDay">Day</label>
+                <select class="select" id="dob-day" name="dob_day"></select>
+              </div>
+              <div class="dob__part">
+                <label class="vh" for="dob-month" data-i18n="dobMonth">Month</label>
+                <select class="select" id="dob-month" name="dob_month"></select>
+              </div>
+              <div class="dob__part">
+                <label class="vh" for="dob-year" data-i18n="dobYear">Year</label>
+                <select class="select" id="dob-year" name="dob_year"></select>
+              </div>
+            </div>
+            <p class="age" id="dob-age" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="field" id="f-gender">
+            <legend class="label" data-i18n="gender">Girl or boy</legend>
+            <div class="options options--row">
+              <label class="option" for="gender-girl"><input type="radio" id="gender-girl" name="child_gender" value="Girl"><span data-i18n="girl">Girl</span></label>
+              <label class="option" for="gender-boy"><input type="radio" id="gender-boy" name="child_gender" value="Boy"><span data-i18n="boy">Boy</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="f-child-school">
+            <label class="label" for="child-school" data-i18n="school">School (optional)</label>
+            <input class="input" id="child-school" name="child_school" type="text" autocomplete="off" maxlength="80">
+          </div>
+
+          <fieldset class="field" id="f-experience">
+            <legend class="label" data-i18n="experience">Has your child played before?</legend>
+            <div class="options">
+              <label class="option" for="exp-new"><input type="radio" id="exp-new" name="child_experience" value="New"><span data-i18n="expNew">No, this will be new</span></label>
+              <label class="option" for="exp-little"><input type="radio" id="exp-little" name="child_experience" value="A little"><span data-i18n="expLittle">Yes, a little</span></label>
+              <label class="option" for="exp-team"><input type="radio" id="exp-team" name="child_experience" value="Team or club"><span data-i18n="expTeam">Yes, in a team or club</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="f-child-health">
+            <label class="label" for="child-health" data-i18n="health">Anything our coaches should know about your child’s health? (optional)</label>
+            <p class="hint" id="child-health-hint" data-i18n="healthHint">For example asthma, allergies, an injury or medication. Leave it empty if there’s nothing.</p>
+            <textarea class="input textarea" id="child-health" name="child_health" rows="3" maxlength="500" aria-describedby="child-health-hint"></textarea>
+          </div>
+        </section>
+
+        <!-- 3. Parent or guardian -->
+        <section class="card" aria-labelledby="s3-title">
+          <div class="card__head">
+            <span class="card__num" aria-hidden="true">3</span>
+            <h2 class="card__title" id="s3-title" data-i18n="s3Title">Parent or guardian information</h2>
+          </div>
+          <p class="hint card__hint" data-i18n="s3Hint">Please give the details of the parent or guardian we should contact.</p>
+
+          <div class="name-pair">
+            <div class="field" id="f-parent-last">
+              <label class="label" for="parent-last" data-i18n="lastName">Last name</label>
+              <input class="input" id="parent-last" name="parent_last_name" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="60">
+            </div>
+            <div class="field" id="f-parent-first">
+              <label class="label" for="parent-first" data-i18n="firstName">First name</label>
+              <input class="input" id="parent-first" name="parent_first_name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="60">
+            </div>
+          </div>
+
+          <div class="field" id="f-parent-rel">
+            <label class="label" for="parent-rel" data-i18n="relationship">Your relationship to the child</label>
+            <select class="select" id="parent-rel" name="parent_relationship">
+              <option value="" data-i18n="relChoose">Choose one</option>
+              <option value="Mother" data-i18n="relMother">Mother</option>
+              <option value="Father" data-i18n="relFather">Father</option>
+              <option value="Guardian" data-i18n="relGuardian">Guardian</option>
+              <option value="Other family member" data-i18n="relOther">Other family member</option>
+            </select>
+          </div>
+
+          <div class="field" id="f-parent-phone">
+            <label class="label" for="parent-phone" data-i18n="phone">Phone number</label>
+            <p class="hint" id="parent-phone-hint" data-i18n="phoneHint">We’ll call or WhatsApp you on this number.</p>
+            <input class="input input--phone" id="parent-phone" name="parent_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" maxlength="20" aria-describedby="parent-phone-hint">
+          </div>
+
+          <div class="field" id="f-parent-email">
+            <label class="label" for="parent-email" data-i18n="email">Email (optional)</label>
+            <input class="input" id="parent-email" name="parent_email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120">
+          </div>
+        </section>
+
+        <!-- 4. Emergency contact -->
+        <section class="card" aria-labelledby="s4-title">
+          <div class="card__head">
+            <span class="card__num" aria-hidden="true">4</span>
+            <h2 class="card__title" id="s4-title" data-i18n="s4Title">Another adult we can call</h2>
+          </div>
+          <p class="hint card__hint" data-i18n="s4Hint">Only if we can’t reach you.</p>
+
+          <div class="name-pair">
+            <div class="field" id="f-em-last">
+              <label class="label" for="em-last" data-i18n="lastName">Last name</label>
+              <input class="input" id="em-last" name="emergency_last_name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60">
+            </div>
+            <div class="field" id="f-em-first">
+              <label class="label" for="em-first" data-i18n="firstName">First name</label>
+              <input class="input" id="em-first" name="emergency_first_name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60">
+            </div>
+          </div>
+
+          <div class="field" id="f-em-phone">
+            <label class="label" for="em-phone" data-i18n="emPhone">Their phone number</label>
+            <p class="hint" id="em-phone-hint" data-i18n="emPhoneHint">Use a different number from yours.</p>
+            <input class="input input--phone" id="em-phone" name="emergency_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="078 123 4567" maxlength="20" aria-describedby="em-phone-hint">
+          </div>
+        </section>
+
+        <!-- 5. Consents -->
+        <section class="card" aria-labelledby="s5-title">
+          <div class="card__head">
+            <span class="card__num" aria-hidden="true">5</span>
+            <h2 class="card__title" id="s5-title" data-i18n="s5Title">Before you send</h2>
+          </div>
+
+          <fieldset class="field" id="f-photos" aria-describedby="photos-hint photos-note">
+            <legend class="label" data-i18n="photos">Photos and videos</legend>
+            <p class="hint" id="photos-hint" data-i18n="photosHint">We sometimes share photos and videos from academy sessions on Zaria Court’s social media. Can your child appear in them?</p>
+            <div class="options">
+              <label class="option" for="photo-yes"><input type="radio" id="photo-yes" name="photo_consent" value="Yes"><span data-i18n="photosYes">Yes, that’s fine</span></label>
+              <label class="option" for="photo-no"><input type="radio" id="photo-no" name="photo_consent" value="No"><span data-i18n="photosNo">No, please leave my child out</span></label>
+            </div>
+            <p class="hint hint--after" id="photos-note" data-i18n="photosNote">You can change your mind at any time. Tell the academy team and we’ll take them down.</p>
+          </fieldset>
+
+          <div class="field field--tight" id="f-agree-join">
+            <label class="option option--check" for="agree-join"><input type="checkbox" id="agree-join" name="agree_join" value="Yes"><span data-i18n="agreeJoin">I’m this child’s parent or legal guardian, and I agree to them joining the Zaria Court Academy.</span></label>
+          </div>
+
+          <div class="field field--tight" id="f-agree-care">
+            <label class="option option--check" for="agree-care"><input type="checkbox" id="agree-care" name="agree_care" value="Yes"><span data-i18n="agreeCare">If my child is hurt or unwell during a session and you can’t reach me, academy staff may give first aid and get medical help.</span></label>
+          </div>
+
+          <div class="field" id="f-agree-privacy">
+            <label class="option option--check" for="agree-privacy"><input type="checkbox" id="agree-privacy" name="agree_privacy" value="Yes"><span data-i18n="agreePrivacy">Zaria Court may keep these details to run the academy and contact me about it.</span></label>
+            <details class="privacy">
+              <summary data-i18n="privacyTitle">How we use these details</summary>
+              <p data-i18n="privacy1">We use them only to run the academy: to place your child in a group, to contact you, and to look after your child during sessions.</p>
+              <p data-i18n="privacy2">Only the academy team and coaches can see them. They’re kept in a Google Sheet that only they can open. We don’t sell them or share them with anyone else.</p>
+              <p data-i18n="privacy3">We keep them while your child is in the academy. To see, correct or delete them, ask the academy team.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="send">
+          <p class="send__error" id="send-error" role="alert" hidden></p>
+          <button class="btn btn--primary" id="send" type="submit"><span class="btn__label" data-i18n="submit">Send registration</span></button>
+        </div>
+      </form>
+    </div>
+
+    <section class="done wrap" id="done-view" hidden aria-labelledby="done-title">
+      <div class="card done__card">
+        <svg class="done__icon" aria-hidden="true" focusable="false"><use href="#i-done"></use></svg>
+        <h1 class="done__title" id="done-title" tabindex="-1"></h1>
+        <p class="done__lead" id="done-registered"></p>
+        <p class="done__ref" id="done-ref-row"><span data-i18n="refLabel">Reference</span> <strong id="done-ref"></strong></p>
+        <h2 class="done__sub" data-i18n="nextTitle">What happens next</h2>
+        <p class="done__next" id="done-next"></p>
+        <div class="done__actions">
+          <button class="btn btn--primary" type="button" id="another" data-i18n="another">Register another child</button>
+          <a class="btn btn--ghost" href="https://www.instagram.com/zariacourtrw/" data-i18n="follow">Follow Zaria Court on Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>Zaria Court · KG 17 Ave, Remera, Kigali</p>
+      <p><a href="https://zariacourt.com">zariacourt.com</a> · <a href="https://www.instagram.com/zariacourtrw/">@zariacourtrw</a></p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-basketball" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="18"/>
+        <path d="M24 6v36M6 24h36M11.3 11.3c6.2 6.2 6.2 19.2 0 25.4M36.7 11.3c-6.2 6.2-6.2 19.2 0 25.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-football" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="18"/>
+        <path d="M24 17V6M30.7 21.8l10.4-3.4M28.1 29.7l6.5 8.9M19.9 29.7l-6.5 8.9M17.3 21.8L6.9 18.4"/>
+      </g>
+      <path fill="currentColor" d="M24 16.2l7.4 5.4-2.8 8.7h-9.2l-2.8-8.7z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5.5 12.5l4.2 4.2 8.8-9.4"/>
+    </symbol>
+    <symbol id="i-done" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="28" fill="#007853"/>
+      <path fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M16.5 29l7.5 7.5 15.5-16"/>
+    </symbol>
+  </svg>
+</body>
+</html>

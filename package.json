@@ -1,0 +1,9 @@
+{
+  "name": "zaria-court-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zaria Court Academy registration form (basketball and football) and its Google Sheet receiver.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}
