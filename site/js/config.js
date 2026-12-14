@@ -13,7 +13,7 @@
      A sanity check on the date of birth, to catch slips such as choosing this year.
      They are not the academy's age groups, and the page never shows them. */
 window.ZCA_CONFIG = {
-  endpoint: "https://script.google.com/macros/s/AKfycbxF1RAzWeGj20eI2TVjCcof3AKJFGuODeKHuycvkiOqseJ1OuI79h53o7hi-BkYPM99_w/exec",
+  endpoint: "",
   defaultLang: "en",
   minAge: 2,
   maxAge: 20,
