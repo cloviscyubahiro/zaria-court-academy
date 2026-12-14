@@ -6,7 +6,7 @@
    3. Date of birth
    4. Checks and error messages
    5. Sending
-   6. Done view and "register another child"
+   6. Done view, links and "register another child"
    7. Start */
 (function () {
   "use strict";
@@ -442,7 +442,36 @@
     });
   }
 
-  /* 6. Done view and "register another child" -------------------------------- */
+  /* 6. Done view, links and "register another child" ------------------------- */
+
+  /* Only plain https links from config.js are used. */
+  function safeUrl(url) {
+    var s = String(url || "").trim();
+    return /^https:\/\/[^\s"'<>]+$/.test(s) ? s : "";
+  }
+
+  /* "Join Inside Zaria Court Kigali" and the social icons. Anything without a link stays hidden. */
+  function setupLinks() {
+    var join = byId("community-link");
+    var joinUrl = safeUrl(CFG.communityUrl);
+    if (joinUrl) {
+      join.href = joinUrl;
+      join.hidden = false;
+    }
+    // Two rows use the same links: one on the thank-you screen, one in the footer.
+    var social = CFG.social || {};
+    each(document.querySelectorAll(".social"), function (block) {
+      var shown = 0;
+      each(block.querySelectorAll("[data-network]"), function (item) {
+        var url = safeUrl(social[item.getAttribute("data-network")]);
+        if (!url) return;
+        item.querySelector("a").href = url;
+        item.hidden = false;
+        shown += 1;
+      });
+      block.hidden = shown === 0;
+    });
+  }
   function paintDone(info) {
     var names = info.academies.map(function (a) { return t(a === "Basketball" ? "inBasketball" : "inFootball"); });
     byId("done-title").textContent = t("doneTitle", { name: info.name });
@@ -458,6 +487,7 @@
   function showDone(info) {
     state.done = info;
     paintDone(info);
+    document.body.classList.add("is-done");
     formView.hidden = true;
     doneView.hidden = false;
     window.scrollTo(0, 0);
@@ -485,6 +515,7 @@
   function registerAnother() {
     resetForNextChild();
     state.done = null;
+    document.body.classList.remove("is-done");
     doneView.hidden = true;
     formView.hidden = false;
     againNote.hidden = false;
@@ -494,6 +525,7 @@
 
   /* 7. Start ----------------------------------------------------------------- */
   if (!CFG.endpoint) byId("preview-note").hidden = false;
+  setupLinks();
   setLang(firstLang(), false);
   syncChoices();
 

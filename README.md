@@ -84,6 +84,35 @@ The same works for links: put `https://zariacourtacademy.netlify.app/?src=instag
 - **Photos and videos OK:** check this before posting any photo or video of a child. If a parent changes their mind, update it and take the posts down.
 - Share the Sheet only with the academy team and coaches. It holds children's details, including health notes.
 
+## Social icons and the Join button
+
+**Follow us on social media** icons (X, Instagram, LinkedIn) appear in two places: at the bottom of the form page, in the navy footer, and on the thank-you screen after sending. The footer row is hidden on the thank-you screen, so parents never see the icons twice. The thank-you screen also has a **Join Inside Zaria Court Kigali** button. All the links live in `site/js/config.js`, and both icon rows use the same ones:
+
+```js
+communityUrl: "https://chat.whatsapp.com/GCa3ijAoQjiJH2ECfGd9P0",  // Inside Zaria Court Kigali (WhatsApp)
+social: {
+  x: "https://x.com/zariacourt",
+  instagram: "https://www.instagram.com/zariacourtrw/",
+  linkedin: "https://www.linkedin.com/company/zaria-court/"
+}
+```
+
+An empty link hides its button or icon. The X, Instagram and LinkedIn links are the ones on zariacourt.com.
+
+### The icon files
+
+The icons in `site/img/social/` are the networks' own files, downloaded on 14 December 2026:
+
+| Files (thank-you card, footer) | Source |
+|---|---|
+| `x-black.png`, `x-white.svg` | X brand toolkit, about.x.com/en/who-we-are/brand-toolkit ("X logo" download) |
+| `instagram-black.svg`, `instagram-white.png` | Instagram brand resources, meta.com/brand/resources/instagram/instagram-brand ("Logo pack", static glyph) |
+| `linkedin-blue.png`, `linkedin-white.png` | LinkedIn brand downloads, brand.linkedin.com/downloads ("[in] Logo") |
+
+They are used as supplied: no frame around them, and no recolouring, cropping or redrawing. The large PNGs were only scaled down to web size, keeping their proportions. The black and blue versions sit on the white card and the white versions in the navy footer. For LinkedIn, use only the [in] logo, not the full LinkedIn logo.
+
+TikTok is left out on purpose. TikTok's developer guidelines, where its logo files are, say its logos can't be used without TikTok's written permission. If Zaria gets that permission and has a TikTok account, add TikTok's official icon to both icon rows in `index.html` and a `tiktok` link in `config.js`.
+
 ## Before launch: please confirm with Zaria
 
 1. **The three agreements and the "How we use these details" text** (in `site/js/i18n.js`): first aid and medical help, photos and videos, and how long details are kept.

@@ -116,7 +116,9 @@ window.ZCA_I18N = {
     nextTitle: "What happens next",
     nextBody: "The academy team will contact you on {phone} with training days and times.",
     another: "Register another child",
-    follow: "Follow Zaria Court on Instagram"
+    joinCommunity: "Join Inside Zaria Court Kigali",
+    followTitle: "Follow us on social media",
+    newTab: "(opens in a new tab)"
   },
 
   rw: {
@@ -226,7 +228,9 @@ window.ZCA_I18N = {
     nextTitle: "Ibikurikiraho",
     nextBody: "Itsinda ry’akademi rizakuvugisha kuri {phone} rikubwire iminsi n’amasaha y’imyitozo.",
     another: "Andikisha undi mwana",
-    follow: "Kurikira Zaria Court kuri Instagram"
+    joinCommunity: "Injira muri Inside Zaria Court Kigali",
+    followTitle: "Dukurikire ku mbuga nkoranyambaga",
+    newTab: "(bifungukira mu idirishya rishya)"
   },
 
   fr: {
@@ -336,6 +340,8 @@ window.ZCA_I18N = {
     nextTitle: "La suite",
     nextBody: "L’équipe de l’académie vous contactera au {phone} avec les jours et horaires d’entraînement.",
     another: "Inscrire un autre enfant",
-    follow: "Suivre Zaria Court sur Instagram"
+    joinCommunity: "Rejoindre Inside Zaria Court Kigali",
+    followTitle: "Suivez-nous sur les réseaux sociaux",
+    newTab: "(s’ouvre dans un nouvel onglet)"
   }
 };

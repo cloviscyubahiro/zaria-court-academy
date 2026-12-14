@@ -463,6 +463,40 @@ legend.label + * { clear: both; }
 .done__next { margin: 0; color: var(--muted); }
 .done__actions { display: grid; gap: 10px; margin-top: 26px; }
 
+.social { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line-soft); }
+.social__title {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font: 900 18px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.social__list { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
+.social__link {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 72px;
+  padding: 8px 6px 6px;
+  border-radius: var(--r-control);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* The networks' own icon files, shown as supplied: no frame, no recolouring.
+   Black and blue versions on the white card, white versions in the navy footer. */
+.social__icon { display: block; width: auto; height: 32px; }
+.social__link:hover { color: var(--navy); }
+.social__link:hover .social__name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The same row in the navy footer, with white names. */
+.social--foot { margin: 0 0 22px; padding: 0 0 22px; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+.social--foot .social__title { color: #FFFFFF; }
+.social--foot .social__link,
+.social--foot .social__link:hover { color: #FFFFFF; }
+/* On the thank-you screen the card has its own row, so the footer row steps aside. */
+.is-done .social--foot { display: none; }
+
 /* 12. Footer and helpers ------------------------------------------------------ */
 .foot { padding: 24px 0 32px; background: var(--navy); color: #FFFFFF; font-size: 15px; }
 .foot p { margin: 0 0 6px; }
@@ -497,5 +531,5 @@ legend.label + * { clear: both; }
   .sport__icon { width: 64px; height: 64px; }
   .sport__name { font-size: 22px; }
   .done__card { padding: 36px; }
-  .done__actions { grid-template-columns: 1fr 1fr; }
+  .done__actions { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
