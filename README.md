@@ -123,7 +123,9 @@ TikTok is left out on purpose. TikTok's developer guidelines, where its logo fil
 ## Changing things
 
 - Words, in all three languages: `site/js/i18n.js` (every language must keep the same keys; `npm test` checks).
-- Settings: `site/js/config.js` (Sheet URL, first language).
+- Settings: `site/js/config.js` (Sheet URL, first language, Join link, social links).
+- Footer (logo, address, website, copyright): the end of `site/index.html`. The year updates by itself.
+- If the site moves to another address (for example academy.zariacourt.com), change the two `zariacourtacademy.netlify.app` addresses at the top of `site/index.html` (the `canonical` and `og:url` lines, used for link previews on WhatsApp and social media) and remake the QR code.
 - Sheet columns, statuses, alert email: the top of `apps-script/Code.gs`. After any change there, make a **New version** of the deployment (Deploy > Manage deployments > Edit).
 
 ## If something goes wrong

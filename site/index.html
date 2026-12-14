@@ -4,9 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register for the Zaria Court Academy</title>
-  <meta name="claude:search" content="A mobile registration form for the Zaria Court Academy, where parents sign a child up for basketball or football. Parents pick the academy, enter the child's and their own details, an emergency contact and consents, in English, Kinyarwanda or French. Navy and white club styling with bold uppercase headings, like a sports club sign-up sheet.">
   <meta name="description" content="Register your child for basketball or football at the Zaria Court Academy in Kigali.">
   <meta name="theme-color" content="#0A3254">
+  <link rel="canonical" href="https://zariacourtacademy.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zaria Court">
+  <meta property="og:title" content="Register for the Zaria Court Academy">
+  <meta property="og:description" content="Register your child for basketball or football at the Zaria Court Academy in Kigali.">
+  <meta property="og:url" content="https://zariacourtacademy.netlify.app/">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="img/zaria-mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/BrandonGrotesque-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/HankenGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,6 +38,13 @@
   </header>
 
   <main id="main">
+    <noscript>
+      <div class="nojs">
+        <p lang="en">This form needs JavaScript to send your registration. Please turn JavaScript on, or open this page in another browser.</p>
+        <p lang="rw">Iyi fomu ikeneye JavaScript kugira ngo yohereze kwiyandikisha kwawe. Fungura JavaScript, cyangwa ufungure iyi paji muri indi browser.</p>
+        <p lang="fr">Ce formulaire a besoin de JavaScript pour envoyer votre inscription. Activez JavaScript ou ouvrez cette page dans un autre navigateur.</p>
+      </div>
+    </noscript>
     <p class="preview" id="preview-note" hidden data-i18n="previewNotice">Preview only. Registrations are not saved until the Google Sheet is connected.</p>
 
     <div id="form-view">
@@ -40,7 +54,7 @@
         <p class="hero__lead" data-i18n="lead">Register your child for basketball or football at Zaria Court. Fill in one form for each child. It takes a few minutes.</p>
       </section>
 
-      <form class="wrap form" id="reg" novalidate>
+      <form class="wrap form" id="reg" method="post" action="./" novalidate>
         <div class="summary" id="summary" tabindex="-1" hidden>
           <h2 class="summary__title" data-i18n="summaryTitle">Please check these answers</h2>
           <ul class="summary__list" id="summary-list"></ul>
@@ -281,17 +295,23 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap foot__inner">
-      <div class="social social--foot" id="social-foot" hidden>
-        <h2 class="social__title" data-i18n="followTitle">Follow us on social media</h2>
-        <ul class="social__list">
-          <li data-network="x" hidden><a class="social__link" href="#" target="_blank" rel="noopener noreferrer"><img class="social__icon" src="img/social/x-white.svg" alt="" width="31" height="32"><span class="social__name">X</span> <span class="vh" data-i18n="newTab">(opens in a new tab)</span></a></li>
-          <li data-network="instagram" hidden><a class="social__link" href="#" target="_blank" rel="noopener noreferrer"><img class="social__icon" src="img/social/instagram-white.png" alt="" width="32" height="32"><span class="social__name">Instagram</span> <span class="vh" data-i18n="newTab">(opens in a new tab)</span></a></li>
-          <li data-network="linkedin" hidden><a class="social__link" href="#" target="_blank" rel="noopener noreferrer"><img class="social__icon" src="img/social/linkedin-white.png" alt="" width="35" height="32"><span class="social__name">LinkedIn</span> <span class="vh" data-i18n="newTab">(opens in a new tab)</span></a></li>
-        </ul>
+    <div class="wrap">
+      <div class="foot__main">
+        <div class="foot__brand">
+          <img class="foot__logo" src="img/zaria-court-logo-rev.svg" width="677" height="100" alt="Zaria Court">
+          <address class="foot__address">KG 17 Ave, Remera<br>Kigali, Rwanda</address>
+          <a class="foot__web" href="https://zariacourt.com">zariacourt.com</a>
+        </div>
+        <div class="social social--foot" id="social-foot" hidden>
+          <h2 class="social__title" data-i18n="followTitle">Follow us on social media</h2>
+          <ul class="social__list">
+            <li data-network="x" hidden><a class="social__link" href="#" target="_blank" rel="noopener noreferrer"><img class="social__icon" src="img/social/x-white.svg" alt="" width="31" height="32"><span class="social__name vh">X</span> <span class="vh" data-i18n="newTab">(opens in a new tab)</span></a></li>
+            <li data-network="instagram" hidden><a class="social__link" href="#" target="_blank" rel="noopener noreferrer"><img class="social__icon" src="img/social/instagram-white.png" alt="" width="32" height="32"><span class="social__name vh">Instagram</span> <span class="vh" data-i18n="newTab">(opens in a new tab)</span></a></li>
+            <li data-network="linkedin" hidden><a class="social__link" href="#" target="_blank" rel="noopener noreferrer"><img class="social__icon" src="img/social/linkedin-white.png" alt="" width="35" height="32"><span class="social__name vh">LinkedIn</span> <span class="vh" data-i18n="newTab">(opens in a new tab)</span></a></li>
+          </ul>
+        </div>
       </div>
-      <p>Zaria Court · KG 17 Ave, Remera, Kigali</p>
-      <p><a href="https://zariacourt.com">zariacourt.com</a></p>
+      <p class="foot__legal">&copy; <span id="year">2026</span> Zaria Court</p>
     </div>
   </footer>
 

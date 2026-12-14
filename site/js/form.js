@@ -525,6 +525,7 @@
 
   /* 7. Start ----------------------------------------------------------------- */
   if (!CFG.endpoint) byId("preview-note").hidden = false;
+  byId("year").textContent = String(new Date().getFullYear());
   setupLinks();
   setLang(firstLang(), false);
   syncChoices();
